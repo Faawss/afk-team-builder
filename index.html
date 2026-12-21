@@ -2,548 +2,571 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827">
-
 <title>AFK Arena Team Builder</title>
 
 <style>
 :root {
-  --bg: #101827;
-  --panel: #1d2b40;
-  --card: #253751;
-  --border: #435876;
-  --text: #f3f6ff;
-  --muted: #b9c6dc;
-  --gold: #d2a44d;
+  --bg:#101827;
+  --panel:#1d2b40;
+  --card:#253751;
+  --gold:#d2a44d;
+  --text:#f3f6ff;
+  --muted:#b9c6dc;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, Arial, sans-serif;
-  font-size: 14px;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px system-ui,Arial,sans-serif;
 }
 
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  touch-action: manipulation;
-}
+button,input,select { font:inherit; }
+button { cursor:pointer;touch-action:manipulation; }
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #ffd77d;
-  outline-offset: 2px;
+  outline:3px solid #ffd77d;
+  outline-offset:2px;
 }
 
 header {
-  padding: 15px 14px 10px;
-  text-align: center;
+  padding:12px;
+  text-align:center;
 }
 
 h1 {
-  margin: 0;
-  font-size: clamp(22px, 5vw, 32px);
-  color: #f2cf84;
+  margin:0;
+  color:#f2cf84;
+  font-size:clamp(21px,5vw,30px);
 }
 
-h2 {
-  margin: 0 0 12px;
-  font-size: 19px;
-}
-
-h3 {
-  margin: 0 0 10px;
-  font-size: 16px;
-}
+h2 { font-size:18px;margin:0 0 12px; }
+h3 { font-size:15px;margin:0 0 10px; }
 
 .sub {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
 }
 
 nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  padding: 8px;
-  background: #17243a;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:5px;
+  padding:8px;
+  background:#17243a;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
 nav button {
-  border: 0;
-  border-radius: 10px;
-  background: #293c58;
-  color: white;
-  padding: 12px 4px;
-  min-height: 46px;
-  font-size: 12px;
-  font-weight: bold;
+  background:#293c58;
+  border:0;
+  border-radius:9px;
+  color:white;
+  padding:12px 3px;
+  min-height:46px;
+  font-size:12px;
+  font-weight:bold;
 }
 
 nav button.active {
-  background: var(--gold);
-  color: #182034;
+  background:var(--gold);
+  color:#182034;
 }
 
 main {
-  max-width: 1050px;
-  margin: auto;
-  padding: 12px 12px 105px;
+  max-width:1050px;
+  margin:auto;
+  padding:10px 10px 105px;
 }
 
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
+.page { display:none; }
+.page.active { display:block; }
 
 .panel {
-  background: var(--panel);
-  border: 1px solid #354965;
-  border-radius: 15px;
-  padding: 14px;
+  background:var(--panel);
+  border:1px solid #354965;
+  border-radius:14px;
+  padding:12px;
 }
 
-input, select {
-  background: #101d30;
-  color: white;
-  border: 1px solid #5b6d87;
-  border-radius: 9px;
-  padding: 10px;
-  min-height: 43px;
+input,select {
+  background:#101d30;
+  color:white;
+  border:1px solid #5b6d87;
+  border-radius:8px;
+  padding:9px;
+  min-height:42px;
 }
 
 .toolbar {
-  display: grid;
-  grid-template-columns: 1fr 145px;
-  gap: 8px;
+  display:grid;
+  grid-template-columns:1fr 120px;
+  gap:8px;
 }
 
-.toolbar input,
-.toolbar select {
-  width: 100%;
-  min-width: 0;
+.toolbar input,.toolbar select {
+  width:100%;
+  min-width:0;
 }
 
-/* FACTION FILTERS */
+/* FACTIONS */
 
 .factions {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 12px 0;
-  scrollbar-width: thin;
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:12px 0;
 }
 
 .faction-btn {
-  flex-shrink: 0;
-  background: #263952;
-  border: 1px solid #536780;
-  color: white;
-  border-radius: 11px;
-  padding: 9px 12px;
-  min-height: 43px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 12px;
+  min-height:42px;
+  border:1px solid #536780;
+  border-radius:10px;
+  background:#263952;
+  color:white;
 }
 
 .faction-btn.active {
-  border-color: #f4cf81;
-  background: #59462d;
+  border-color:#f4cf81;
+  background:#59462d;
 }
 
-.faction-icon {
-  font-size: 19px;
-  line-height: 1;
-}
+.faction-icon { font-size:20px; }
 
-.faction-Lightbearer { color: #f4c95c; }
-.faction-Mauler { color: #e58c46; }
-.faction-Wilder { color: #71d995; }
-.faction-Graveborn { color: #a6dc7b; }
-.faction-Celestial { color: #ffe1a1; }
-.faction-Hypogean { color: #c790f5; }
-.faction-Dimensional { color: #86d7ed; }
-.faction-Draconis { color: #e4a4a4; }
+.faction-Lightbearer { color:#f4c95c; }
+.faction-Mauler { color:#e58c46; }
+.faction-Wilder { color:#71d995; }
+.faction-Graveborn { color:#a6dc7b; }
+.faction-Celestial { color:#ffe1a1; }
+.faction-Hypogean { color:#c790f5; }
+.faction-Dimensional { color:#86d7ed; }
+.faction-Draconis { color:#e4a4a4; }
 
-/* HERO GALLERY */
+/* HERO SELECTION: NEUTRAL BORDERS */
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 9px;
-  max-height: calc(100dvh - 330px);
-  overflow-y: auto;
-  padding: 4px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
+  gap:8px;
+  max-height:calc(100dvh - 320px);
+  overflow-y:auto;
+  padding:3px;
 }
 
 .hero {
-  background: var(--card);
-  border: 3px solid #526783;
-  border-radius: 12px;
-  padding: 8px 5px;
-  color: white;
-  min-height: 135px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 6px;
-  position: relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  min-height:126px;
+  padding:7px 4px;
+  border:2px solid #526783;
+  border-radius:11px;
+  background:var(--card);
+  color:white;
+  position:relative;
 }
 
 .hero.selected {
-  background: #20463f;
+  border-color:#66d6aa;
+  background:#20463f;
 }
 
 .hero-name {
-  font-size: 12px;
-  text-align: center;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  font-size:11px;
+  line-height:1.2;
+  text-align:center;
+  overflow-wrap:anywhere;
 }
 
 .portrait {
-  width: 68px;
-  height: 68px;
-  border-radius: 10px;
-  object-fit: cover;
-  background: #101827;
-  border: 2px solid #a98b54;
+  width:65px;
+  height:65px;
+  border-radius:9px;
+  object-fit:cover;
+  background:#101827;
+  border:2px solid #a98b54;
 }
 
 .avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #f7d997;
-  font-weight: bold;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#f7d997;
+  font-weight:bold;
 }
 
 .checkmark {
-  position: absolute;
-  top: 3px;
-  right: 5px;
-  color: #8dffd0;
-  font-weight: bold;
-  font-size: 19px;
+  position:absolute;
+  top:3px;
+  right:5px;
+  color:#8dffd0;
+  font-size:18px;
+  font-weight:bold;
 }
 
-/* ASCENSION COLOURS */
+/* ROSTER SEARCH */
 
-.asc-common {
-  border-color: #4caf50 !important;
+.roster-search {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-bottom:12px;
 }
 
-.asc-rare {
-  border-color: #2196f3 !important;
+#rosterSearch {
+  width:100%;
+  min-height:45px;
+  padding:11px;
+  background:#101d30;
+  color:white;
+  border:1px solid #637692;
+  border-radius:10px;
 }
 
-.asc-rare-plus {
-  border-color: #4fc3f7 !important;
-}
-
-.asc-elite {
-  border-color: #9c27b0 !important;
-}
-
-.asc-elite-plus {
-  border-color: #d06aff !important;
-}
-
-.asc-legendary {
-  border-color: #ffd700 !important;
-}
-
-.asc-legendary-plus {
-  border-color: #ff9800 !important;
-}
-
-.asc-mythic {
-  border-color: #e53935 !important;
-}
-
-.asc-mythic-plus {
-  border-color: #ff5252 !important;
-}
-
-.asc-ascended {
-  border-color: #e0e0e0 !important;
-}
-
-.asc-star {
-  border-color: #ffd700 !important;
-  box-shadow: 0 0 10px #ffd70060;
-}
-
-/* ROSTER */
+/* COMPACT ROSTER */
 
 .roster {
-  display: grid;
-  gap: 10px;
-  max-height: calc(100dvh - 290px);
-  overflow-y: auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  max-height:calc(100dvh - 320px);
+  overflow-y:auto;
+  padding:3px;
 }
 
 .owned {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 40px;
-  gap: 9px;
-  align-items: center;
-  background: #152238;
-  border: 3px solid #526783;
-  border-radius: 12px;
-  padding: 10px;
+  --frame:#8734bb;
+  --frame-light:#d19cf5;
+
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 27px;
+  gap:5px;
+  align-items:center;
+
+  padding:6px;
+  min-height:91px;
+
+  background:linear-gradient(145deg,#263650,#131e31);
+  border:2px solid var(--frame);
+  border-radius:10px;
+
+  box-shadow:
+    inset 0 0 0 1px var(--frame-light),
+    0 2px 6px #0005;
 }
 
 .owned .portrait {
-  width: 46px;
-  height: 46px;
+  width:40px;
+  height:50px;
+  object-fit:cover;
+  border:3px ridge var(--frame);
+  border-radius:8px;
+  box-shadow:0 0 5px var(--frame);
 }
 
 .owned strong {
-  display: block;
-  margin-bottom: 3px;
+  display:block;
+  font-size:11px;
+  line-height:1.2;
+  margin-bottom:2px;
+  overflow-wrap:anywhere;
 }
 
+.owned .sub { font-size:9px; }
+
 .settings {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 85px;
-  gap: 8px;
-  margin-top: 8px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 55px;
+  gap:4px;
+  margin-top:4px;
 }
 
 .settings label {
-  color: var(--muted);
-  font-size: 11px;
+  font-size:9px;
+  color:var(--muted);
 }
 
 .settings select,
 .settings input {
-  width: 100%;
-  min-width: 0;
-  padding: 6px;
-  min-height: 40px;
+  width:100%;
+  min-width:0;
+  min-height:30px;
+  padding:3px;
+  font-size:10px;
+  border-radius:5px;
 }
 
 .remove {
-  background: #49303b;
-  border: 0;
-  border-radius: 9px;
-  color: #ffb3bb;
-  font-size: 23px;
-  min-height: 44px;
+  background:#49303b;
+  border:0;
+  border-radius:7px;
+  color:#ffb3bb;
+  min-height:30px;
+  padding:2px;
+  font-size:18px;
+}
+
+/* ASCENSION FRAMES */
+
+.owned.asc-common {
+  --frame:#559c54;
+  --frame-light:#9de69a;
+}
+
+.owned.asc-rare {
+  --frame:#287ac9;
+  --frame-light:#82c5ff;
+}
+
+.owned.asc-rare-plus {
+  --frame:#329de6;
+  --frame-light:#b0e4ff;
+}
+
+.owned.asc-elite {
+  --frame:#8734bb;
+  --frame-light:#d19cf5;
+}
+
+.owned.asc-elite-plus {
+  --frame:#ac4bdb;
+  --frame-light:#efc0ff;
+  box-shadow:inset 0 0 0 1px var(--frame-light),
+             0 0 7px #b348d080;
+}
+
+.owned.asc-legendary {
+  --frame:#d5a72f;
+  --frame-light:#ffe98d;
+}
+
+.owned.asc-legendary-plus {
+  --frame:#f0b72e;
+  --frame-light:#fff0a8;
+  box-shadow:inset 0 0 0 1px var(--frame-light),
+             0 0 8px #f0b72e80;
+}
+
+.owned.asc-mythic {
+  --frame:#c52d37;
+  --frame-light:#ff939b;
+}
+
+.owned.asc-mythic-plus {
+  --frame:#ed3946;
+  --frame-light:#ffb4b8;
+  box-shadow:inset 0 0 0 1px var(--frame-light),
+             0 0 9px #ed394680;
+}
+
+.owned.asc-ascended {
+  --frame:#d3d7e0;
+  --frame-light:#fff;
+}
+
+.owned.asc-star {
+  --frame:#e5c364;
+  --frame-light:#fff3bd;
+  box-shadow:inset 0 0 0 1px var(--frame-light),
+             0 0 10px #e5c36480;
+}
+
+/* BUTTONS */
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:12px;
 }
 
 .action {
-  background: var(--gold);
-  color: #182034;
-  border: 0;
-  border-radius: 11px;
-  padding: 12px;
-  font-weight: bold;
-  min-height: 46px;
+  background:var(--gold);
+  color:#182034;
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  min-height:46px;
+  font-weight:bold;
 }
 
 .secondary {
-  background: #263952;
-  color: white;
-  border: 1px solid #637692;
-  border-radius: 10px;
-  padding: 10px;
-  min-height: 43px;
+  background:#263952;
+  color:white;
+  border:1px solid #637692;
+  border-radius:9px;
+  padding:9px;
+  min-height:42px;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+/* INDEPENDENT IGNORE OPTIONS */
+
+.team-options {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:14px;
 }
 
 .switch {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px 9px;
+  background:#152238;
+  border:1px solid #445977;
+  border-radius:10px;
+  font-size:12px;
+  cursor:pointer;
 }
 
 .switch input {
-  width: 20px;
-  height: 20px;
+  width:20px;
+  height:20px;
+  min-height:20px;
+  flex-shrink:0;
+  accent-color:#d2a44d;
 }
 
 /* TEAM */
 
 .formation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
 }
 
 .slot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #153e3b;
-  border: 1px solid #4b9583;
-  border-radius: 12px;
-  padding: 10px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px;
+  background:#153e3b;
+  border:1px solid #4b9583;
+  border-radius:11px;
 }
 
 .slot .portrait {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
+  width:46px;
+  height:46px;
+  flex-shrink:0;
 }
 
 .slot strong {
-  display: block;
-  font-size: 13px;
+  display:block;
+  font-size:12px;
 }
 
-.slot small {
-  color: #b7d6d0;
-}
+.slot small { color:#b7d6d0; }
 
 .teamWhy {
-  margin-top: 14px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #152a40;
-  line-height: 1.6;
+  margin-top:12px;
+  padding:12px;
+  background:#152a40;
+  border-radius:11px;
+  line-height:1.6;
 }
 
 .notice {
-  color: #f1ce8d;
-  font-size: 13px;
+  color:#f1ce8d;
+  font-size:13px;
 }
 
 /* WISHLIST */
 
 .wishlistGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  max-height: calc(100dvh - 240px);
-  overflow-y: auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  max-height:calc(100dvh - 240px);
+  overflow-y:auto;
 }
 
 .wishFaction {
-  background: #142238;
-  border: 1px solid #425978;
-  border-radius: 12px;
-  padding: 12px;
+  background:#142238;
+  border:1px solid #425978;
+  border-radius:11px;
+  padding:11px;
 }
 
 .wishHero {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 0;
-  border-bottom: 1px solid #2b405c;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 0;
+  border-bottom:1px solid #2b405c;
 }
 
 .wishHero .portrait {
-  width: 40px;
-  height: 40px;
+  width:40px;
+  height:40px;
 }
 
-.wishHero strong {
-  font-size: 12px;
-}
+.wishHero strong { font-size:12px; }
 
 .wishHero button {
-  margin-left: auto;
-  min-height: 37px;
-  border: 1px solid #526987;
-  border-radius: 8px;
-  background: #263952;
-  color: white;
+  margin-left:auto;
+  min-height:36px;
+  background:#263952;
+  color:white;
+  border:1px solid #526987;
+  border-radius:7px;
 }
 
-.wishHero button:disabled {
-  opacity: 0.5;
-}
+.wishHero button:disabled { opacity:.5; }
 
-/* STICKY ACTION */
+/* BOTTOM BUTTON */
 
 .sticky {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #152238ee;
-  border-top: 1px solid #445977;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  z-index: 20;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:#152238ee;
+  border-top:1px solid #445977;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
 }
 
 .sticky-inner {
-  max-width: 1050px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  max-width:1050px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.sticky .action {
-  flex: 1;
+.sticky .action { flex:1; }
+
+@media(max-width:420px) {
+  .toolbar { grid-template-columns:1fr 105px; }
+  .gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .hero .portrait { width:59px;height:59px; }
+  .formation { grid-template-columns:1fr; }
 }
 
-@media(max-width: 420px) {
-  main {
-    padding: 10px 9px 100px;
-  }
-
-  .toolbar {
-    grid-template-columns: 1fr 105px;
-  }
-
-  .gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .hero {
-    min-height: 125px;
-  }
-
-  .hero .portrait {
-    width: 60px;
-    height: 60px;
-  }
-
-  .formation {
-    grid-template-columns: 1fr;
-  }
-
-  .settings {
-    grid-template-columns: minmax(0, 1fr) 75px;
-  }
+@media(max-width:370px) {
+  .roster { grid-template-columns:1fr; }
+  .team-options { grid-template-columns:1fr; }
 }
 
-@media(min-width: 700px) {
-  .roster {
-    grid-template-columns: 1fr 1fr;
-  }
+@media(min-width:700px) {
+  .roster { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 </style>
 </head>
@@ -551,89 +574,92 @@ input, select {
 <body>
 
 <header>
-  <h1>⚔️ AFK Arena Team Builder</h1>
-  <p class="sub">Build your strongest team with hero synergies</p>
+<h1>⚔️ AFK Arena Team Builder</h1>
+<p class="sub">Hero collection, synergies and wishlist</p>
 </header>
 
 <nav aria-label="Main navigation">
-  <button class="active" data-page="heroesPage">⚔️ Heroes</button>
-  <button data-page="rosterPage">📋 Roster</button>
-  <button data-page="teamPage">🏆 Team</button>
-  <button data-page="wishlistPage">⭐ Wishlist</button>
+<button class="active" data-page="heroesPage">⚔️ Heroes</button>
+<button data-page="rosterPage">📋 Roster</button>
+<button data-page="teamPage">🏆 Team</button>
+<button data-page="wishlistPage">⭐ Wishlist</button>
 </nav>
 
 <main>
 
-<!-- HEROES TAB -->
+<!-- HEROES -->
 
 <section id="heroesPage" class="page active">
 <div class="panel">
 
-<h2>Select Your Heroes <span id="heroCount"></span></h2>
+<h2>Select Heroes <span id="heroCount"></span></h2>
 
 <div class="toolbar">
-  <input
-    id="search"
-    type="search"
-    placeholder="Search heroes..."
-    aria-label="Search heroes"
-  >
+<input id="search" type="search" placeholder="Search heroes...">
 
-  <select id="ownershipFilter" aria-label="Ownership filter">
-    <option value="all">All heroes</option>
-    <option value="owned">My heroes</option>
-    <option value="missing">Not owned</option>
-  </select>
+<select id="ownershipFilter">
+<option value="all">All heroes</option>
+<option value="owned">My heroes</option>
+<option value="missing">Not owned</option>
+</select>
 </div>
 
 <div id="factionFilters" class="factions"></div>
-
 <div id="gallery" class="gallery"></div>
 
-<p class="sub">
-  Tap a hero to add or remove it from your roster.
-  Portraits require an internet connection.
-</p>
+<p class="sub">Tap a hero to add or remove it.</p>
 
 </div>
 </section>
 
-<!-- ROSTER TAB -->
+<!-- ROSTER -->
 
 <section id="rosterPage" class="page">
 <div class="panel">
 
-<h2>Your Hero Roster</h2>
+<h2>Your Roster</h2>
 
 <div class="actions">
-  <button class="secondary" id="sample">Load Previous Team</button>
-  <button class="secondary" id="exportRoster">⬇ Export</button>
-  <button class="secondary" id="importRoster">⬆ Import</button>
-  <button class="secondary" id="clearRoster">Clear All</button>
+<button class="secondary" id="sample">Previous Team</button>
+<button class="secondary" id="exportRoster">⬇ Export</button>
+<button class="secondary" id="importRoster">⬆ Import</button>
+<button class="secondary" id="clearRoster">Clear</button>
 </div>
 
-<input
-  id="importFile"
-  type="file"
-  accept=".json,application/json"
-  hidden
->
+<input id="importFile" type="file" accept=".json,application/json" hidden>
 
 <p id="backupStatus" class="sub" aria-live="polite">
-  Your roster is saved automatically in this browser.
+Roster saved automatically in this browser.
 </p>
+
+<div class="roster-search">
+  <input
+    id="rosterSearch"
+    type="search"
+    placeholder="🔎 Search your heroes..."
+    aria-label="Search your roster"
+  >
+  <span id="rosterCount" class="sub"></span>
+</div>
 
 <div id="roster" class="roster"></div>
 
-<label class="switch">
-  <input id="ignoreLevels" type="checkbox" checked>
-  Ignore levels and ascension when choosing a team
-</label>
+<div class="team-options">
+  <label class="switch">
+    <input id="ignoreLevels" type="checkbox" checked>
+    <span>Ignore Levels</span>
+  </label>
+
+  <label class="switch">
+    <input id="ignoreAscensions" type="checkbox" checked>
+    <span>Ignore Ascensions</span>
+  </label>
+</div>
 
 </div>
 </section>
 
-<!-- TEAM TAB -->
+<!-- TEAM -->
 
 <section id="teamPage" class="page">
 <div class="panel">
@@ -641,35 +667,26 @@ input, select {
 <h2>🏆 Recommended Team</h2>
 
 <p id="teamMessage" class="notice" aria-live="polite">
-  Select at least five heroes to build a team.
+Select at least five heroes.
 </p>
 
 <div id="formation" class="formation"></div>
-
 <div id="teamWhy" class="teamWhy" hidden></div>
 
 <p class="sub">
-  Recommendations consider hero ratings, pair synergies,
-  faction bonuses and team balance. Results are estimates
-  and may vary by game mode and enemy formation.
+Recommendations use approximate ratings, faction bonuses,
+role balance and selected hero synergies.
 </p>
 
 </div>
 </section>
 
-<!-- WISHLIST TAB -->
+<!-- WISHLIST -->
 
 <section id="wishlistPage" class="page">
 <div class="panel">
 
 <h2>⭐ Recommended Wishlist</h2>
-
-<p class="sub">
-  Suggested heroes for early-to-mid Campaign progression.
-  Owning one copy does not mean you have finished building
-  that hero.
-</p>
-
 <div id="wishlistGrid" class="wishlistGrid"></div>
 
 </div>
@@ -678,403 +695,371 @@ input, select {
 </main>
 
 <div class="sticky">
-  <div class="sticky-inner">
-    <strong id="selectedCount">0 selected</strong>
-    <button id="buildTeam" class="action">
-      ✨ Build Best Team
-    </button>
-  </div>
+<div class="sticky-inner">
+<strong id="selectedCount">0 selected</strong>
+<button id="buildTeam" class="action">✨ Build Best Team</button>
+</div>
 </div>
 
 <script>
 "use strict";
 
-/* =========================================
-   FACTIONS
-========================================= */
+/* FACTIONS */
 
 const factions = [
-  { name: "Lightbearer", icon: "✦", label: "Lightbearers" },
-  { name: "Mauler", icon: "⚔", label: "Maulers" },
-  { name: "Wilder", icon: "❧", label: "Wilders" },
-  { name: "Graveborn", icon: "☠", label: "Graveborn" },
-  { name: "Celestial", icon: "☀", label: "Celestials" },
-  { name: "Hypogean", icon: "◈", label: "Hypogeans" },
-  { name: "Dimensional", icon: "✧", label: "Dimensionals" },
-  { name: "Draconis", icon: "♜", label: "Draconis" }
+  ["Lightbearer","✦","Lightbearers"],
+  ["Mauler","⚔","Maulers"],
+  ["Wilder","❧","Wilders"],
+  ["Graveborn","☠","Graveborn"],
+  ["Celestial","☀","Celestials"],
+  ["Hypogean","◈","Hypogeans"],
+  ["Dimensional","✧","Dimensionals"],
+  ["Draconis","♜","Draconis"]
 ];
 
-const factionOrder = factions.map(f => f.name);
+const factionOrder = factions.map(f => f[0]);
 
 function factionIcon(name) {
-  return factions.find(f => f.name === name)?.icon || "✦";
+  return factions.find(f => f[0] === name)?.[1] || "✦";
 }
 
-/* =========================================
-   HERO DATABASE
-   Format: name | role | score
-========================================= */
+/*
+ HERO DATABASE
+ Format: Name|Role|Rating
+
+ Ratings are approximate.
+*/
 
 const heroGroups = {
-  Lightbearer: [
-    "Rowan|support|90",
-    "Palmer|support|94",
-    "Jerome|support|92",
-    "Scarlet|carry|91",
-    "Rosaline|support|88",
-    "Raine|support|82",
-    "Belinda|carry|62",
-    "Lucius|tank|70",
-    "Estrilda|tank|72",
-    "Fawkes|control|73",
-    "Cecilia|carry|72",
-    "Hendrik|tank|66",
-    "Gwyneth|carry|74",
-    "Mirael|carry|48",
-    "Peggy|support|68",
-    "Morrow|control|72",
-    "Eluard|support|70",
-    "Sonja|tank|73",
-    "Hogan|tank|40",
-    "Angelo|support|40",
-    "Morvus|carry|40",
-    "Oscar|carry|65",
-    "Rigby|tank|55",
-    "Thane|carry|68",
-    "Walker|carry|50",
-    "Alvida|tank|91",
-    "Adrian & Elyse|support|88",
-    "Cassius|tank|76",
-    "Ginneas|tank|77",
-    "Raoul|carry|82",
-    "Valeri|carry|80",
-    "Awakened Lucius|tank|93",
-    "Awakened Belinda|carry|96",
-    "Awakened Thane|carry|86",
-    "Awakened Estrilda|tank|91",
-    "Awakened Fawkes|control|91",
-    "Awakened Eluard|support|90",
-    "Awakened Gwyneth|carry|85"
-  ],
 
-  Mauler: [
-    "Brutus|tank|83",
-    "Anasta|tank|85",
-    "Naroko|tank|91",
-    "Antandra|tank|75",
-    "Kren|carry|83",
-    "Skriath|control|79",
-    "Safiya|carry|76",
-    "Skreg|tank|74",
-    "Warek|carry|66",
-    "Numisu|support|65",
-    "Vurk|carry|67",
-    "Khasos|carry|60",
-    "Tidus|carry|71",
-    "Drez|carry|70",
-    "Crassio|carry|76",
-    "Astar|support|78",
-    "Alaro|support|73",
-    "Anoki|tank|67",
-    "Bronn|tank|76",
-    "Gorren|carry|86",
-    "Granit|tank|72",
-    "Salaki|support|78",
-    "Satrana|carry|65",
-    "Thali|carry|65",
-    "Thesku|control|66",
-    "Titus|tank|63",
-    "Vika|carry|83",
-    "Villanelle|support|85",
-    "Golus|tank|40",
-    "Ankhira|control|40",
-    "Saveas|carry|42",
-    "Awakened Brutus|tank|94",
-    "Awakened Safiya|support|96",
-    "Awakened Antandra|tank|91",
-    "Awakened Skriath|control|89"
-  ],
+Lightbearer:`
+Rowan|support|90
+Palmer|support|94
+Jerome|support|92
+Scarlet|carry|91
+Rosaline|support|88
+Raine|support|82
+Belinda|carry|62
+Lucius|tank|70
+Estrilda|tank|72
+Fawkes|control|73
+Cecilia|carry|72
+Hendrik|tank|66
+Gwyneth|carry|74
+Mirael|carry|48
+Peggy|support|68
+Morrow|control|72
+Eluard|support|70
+Sonja|tank|73
+Hogan|tank|40
+Angelo|support|40
+Morvus|carry|40
+Oscar|carry|65
+Rigby|tank|55
+Thane|carry|68
+Walker|carry|50
+Alvida|tank|91
+Adrian & Elyse|support|88
+Cassius|tank|76
+Ginneas|tank|77
+Raoul|carry|82
+Valeri|carry|80
+Awakened Lucius|tank|93
+Awakened Belinda|carry|96
+Awakened Thane|carry|86
+Awakened Estrilda|tank|91
+Awakened Fawkes|control|91
+Awakened Eluard|support|90
+Awakened Gwyneth|carry|85
+`,
 
-  Wilder: [
-    "Eorin|carry|85",
-    "Eironn|control|81",
-    "Lyca|support|85",
-    "Mishka|tank|86",
-    "Tamrus|control|89",
-    "Trishea|carry|88",
-    "Nevanthi|support|88",
-    "Raku|carry|83",
-    "Tasi|control|78",
-    "Nemora|support|69",
-    "Pippa|control|79",
-    "Lorsan|support|76",
-    "Saurus|carry|76",
-    "Solise|support|77",
-    "Astar|support|78",
-    "Kaz|carry|65",
-    "Ulmus|tank|60",
-    "Gorvo|tank|70",
-    "Ogi|tank|40",
-    "Ira|carry|40",
-    "Arden|control|45",
-    "Atheus|tank|90",
-    "Misha|support|90",
-    "Gorok|tank|89",
-    "Oku|tank|68",
-    "Respen|carry|66",
-    "Seirus|tank|58",
-    "Tarnos|tank|73",
-    "Icariel|carry|78",
-    "Oren|carry|75",
-    "Awakened Eironn|control|96",
-    "Awakened Lyca|carry|97",
-    "Awakened Solise|support|95",
-    "Awakened Pippa|control|95"
-  ],
+Mauler:`
+Brutus|tank|83
+Anasta|tank|85
+Naroko|tank|91
+Antandra|tank|75
+Kren|carry|83
+Skriath|control|79
+Safiya|carry|76
+Skreg|tank|74
+Warek|carry|66
+Numisu|support|65
+Vurk|carry|67
+Khasos|carry|60
+Tidus|carry|71
+Drez|carry|70
+Crassio|carry|76
+Astar|support|78
+Alaro|support|73
+Anoki|tank|67
+Bronn|tank|76
+Gorren|carry|86
+Granit|tank|72
+Salaki|support|78
+Satrana|carry|65
+Thali|carry|65
+Thesku|control|66
+Titus|tank|63
+Vika|carry|83
+Villanelle|support|85
+Golus|tank|40
+Ankhira|control|40
+Saveas|carry|42
+Awakened Brutus|tank|94
+Awakened Safiya|support|96
+Awakened Antandra|tank|91
+Awakened Skriath|control|89
+`,
 
-  Graveborn: [
-    "Ivan|support|98",
-    "Daimon|carry|92",
-    "Randle|carry|91",
-    "Silas|support|88",
-    "Grezhul|tank|87",
-    "Thoran|tank|75",
-    "Shemira|carry|60",
-    "Ferael|control|80",
-    "Oden|control|85",
-    "Nara|control|68",
-    "Hodgkin|tank|77",
-    "Desira|support|83",
-    "Izold|tank|73",
-    "Baden|carry|70",
-    "Isabella|carry|67",
-    "Kelthur|carry|62",
-    "Treznor|tank|72",
-    "Kalene|carry|72",
-    "Edwin|tank|78",
-    "Lady Simona|control|85",
-    "Fane|tank|65",
-    "Theowyn|carry|69",
-    "Torne|tank|65",
-    "Vedan|carry|40",
-    "Niru|support|40",
-    "Silvina|carry|40",
-    "Greisman|tank|83",
-    "Misfortis|tank|90",
-    "Knox|carry|87",
-    "Awakened Shemira|tank|98",
-    "Awakened Baden|carry|96",
-    "Awakened Thoran|tank|94",
-    "Awakened Theowyn|carry|91"
-  ],
+Wilder:`
+Eorin|carry|85
+Eironn|control|81
+Lyca|support|85
+Mishka|tank|86
+Tamrus|control|89
+Trishea|carry|88
+Nevanthi|support|88
+Raku|carry|83
+Tasi|control|78
+Nemora|support|69
+Pippa|control|79
+Lorsan|support|76
+Saurus|carry|76
+Solise|support|77
+Kaz|carry|65
+Ulmus|tank|60
+Gorvo|tank|70
+Ogi|tank|40
+Ira|carry|40
+Arden|control|45
+Atheus|tank|90
+Misha|support|90
+Gorok|tank|89
+Oku|tank|68
+Respen|carry|66
+Seirus|tank|58
+Tarnos|tank|73
+Icariel|carry|78
+Oren|carry|75
+Awakened Eironn|control|96
+Awakened Lyca|carry|97
+Awakened Solise|support|95
+Awakened Pippa|control|95
+`,
 
-  Celestial: [
-    "Liberta|support|98",
-    "Daemia|support|97",
-    "Alna|tank|95",
-    "Talene|support|85",
-    "Athalia|carry|81",
-    "Flora|carry|75",
-    "Elijah & Lailah|support|88",
-    "Veithael|carry|87",
-    "Audrae|carry|79",
-    "Aurelia|support|91",
-    "Haelus|support|87",
-    "Haelia|support|86",
-    "Gavus|support|91",
-    "Zaphrael|carry|75",
-    "Orthros|tank|76",
-    "Morael|carry|72",
-    "Envydiel|carry|98",
-    "Athena|tank|95",
-    "Tavriel|carry|89",
-    "Elthara|carry|90",
-    "Awakened Athalia|carry|98",
-    "Awakened Talene|support|86"
-  ],
+Graveborn:`
+Ivan|support|98
+Daimon|carry|92
+Randle|carry|91
+Silas|support|88
+Grezhul|tank|87
+Thoran|tank|75
+Shemira|carry|60
+Ferael|control|80
+Oden|control|85
+Nara|control|68
+Hodgkin|tank|77
+Desira|support|83
+Izold|tank|73
+Baden|carry|70
+Isabella|carry|67
+Kelthur|carry|62
+Treznor|tank|72
+Kalene|carry|72
+Edwin|tank|78
+Lady Simona|control|85
+Fane|tank|65
+Theowyn|carry|69
+Torne|tank|65
+Vedan|carry|40
+Niru|support|40
+Silvina|carry|40
+Greisman|tank|83
+Misfortis|tank|90
+Knox|carry|87
+Awakened Shemira|tank|98
+Awakened Baden|carry|96
+Awakened Thoran|tank|94
+Awakened Theowyn|carry|91
+`,
 
-  Hypogean: [
-    "Lucilla|support|93",
-    "Lavatune|support|96",
-    "Mortas|support|84",
-    "Lucretia|carry|86",
-    "Ezizh|control|82",
-    "Mehira|control|85",
-    "Zolrath|carry|81",
-    "Khazard|control|80",
-    "Maetria|carry|88",
-    "Olgath|carry|79",
-    "Framton|carry|77",
-    "Mezoth|tank|65",
-    "Leofric|control|63",
-    "Zikis|carry|62",
-    "Vyloris|control|64",
-    "Kalthin|control|85",
-    "Eugene|carry|90"
-  ],
+Celestial:`
+Wu Kong|carry|65
+Liberta|support|98
+Daemia|support|97
+Alna|tank|95
+Talene|support|85
+Athalia|carry|81
+Flora|carry|75
+Elijah & Lailah|support|88
+Veithael|carry|87
+Audrae|carry|79
+Aurelia|support|91
+Haelus|support|87
+Haelia|support|86
+Gavus|support|91
+Zaphrael|carry|75
+Orthros|tank|76
+Morael|carry|72
+Envydiel|carry|98
+Athena|tank|95
+Tavriel|carry|89
+Elthara|carry|90
+Awakened Athalia|carry|98
+Awakened Talene|support|86
+`,
 
-  Dimensional: [
-    "Rem|carry|96",
-    "Emilia|control|94",
-    "Merlin|support|91",
-    "Albedo|tank|86",
-    "Ainz Ooal Gown|carry|84",
-    "Joan of Arc|support|85",
-    "Arthur|tank|80",
-    "Mulan|control|88",
-    "Shuna|support|92",
-    "Ezio|carry|79",
-    "Geralt|carry|72",
-    "Yennefer|control|73",
-    "JOKER|carry|65",
-    "QUEEN|control|75",
-    "Prince of Persia|carry|65",
-    "Robin Hood|carry|62",
-    "Leonardo da Vinci|control|77",
-    "Nakoruru|carry|63",
-    "Ukyo|carry|59",
-    "Rimuru|carry|89",
-    "Shalltear|carry|93",
-    "Saitama|carry|91",
-    "Sung Jinwoo|carry|98",
-    "Cha Hae-in|carry|97",
-    "Ais Wallenstein|carry|88",
-    "Hestia|support|87",
-    "Medusa|control|92",
-    "Dracula|carry|94",
-    "Judy & Punch|carry|86",
-    "Kafka Hibino|carry|90",
-    "Kaiju No. 8|carry|87",
-    "Trix|carry|81",
-    "Terrible Tornado|carry|84"
-  ],
+Hypogean:`
+Lucilla|support|93
+Lavatune|support|96
+Mortas|support|84
+Lucretia|carry|86
+Ezizh|control|82
+Mehira|control|85
+Zolrath|carry|81
+Khazard|control|80
+Maetria|carry|88
+Olgath|carry|79
+Framton|carry|77
+Mezoth|tank|65
+Leofric|control|63
+Zikis|carry|62
+Vyloris|control|64
+Kalthin|control|85
+Eugene|carry|90
+`,
 
-  Draconis: [
-    "Hildwin|tank|87",
-    "Nyla|support|79",
-    "Gwyneth - Winged Vanquisher|carry|86",
-    "Melion|carry|79",
-    "Kregor|tank|78",
-    "Skylan|carry|92",
-    "Leviathan|tank|94",
-    "Lan|support|94",
-    "Odysseus|carry|92",
-    "Velufira|carry|93",
-    "Hybris|support|96",
-    "Kyno|carry|87"
-  ]
+Dimensional:`
+Rem|carry|96
+Emilia|control|94
+Merlin|support|91
+Albedo|tank|86
+Ainz Ooal Gown|carry|84
+Joan of Arc|support|85
+Arthur|tank|80
+Mulan|control|88
+Shuna|support|92
+Ezio|carry|79
+Geralt|carry|72
+Yennefer|control|73
+JOKER|carry|65
+QUEEN|control|75
+Prince of Persia|carry|65
+Robin Hood|carry|62
+Leonardo da Vinci|control|77
+Nakoruru|carry|63
+Ukyo|carry|59
+Rimuru|carry|89
+Shalltear|carry|93
+Saitama|carry|91
+Sung Jinwoo|carry|98
+Cha Hae-in|carry|97
+Ais Wallenstein|carry|88
+Hestia|support|87
+Medusa|control|92
+Dracula|carry|94
+Judy & Punch|carry|86
+Kafka Hibino|carry|90
+Kaiju No. 8|carry|87
+Trix|carry|81
+Terrible Tornado|carry|84
+`,
+
+Draconis:`
+Hildwin|tank|87
+Nyla|support|79
+Gwyneth - Winged Vanquisher|carry|86
+Melion|carry|79
+Kregor|tank|78
+Skylan|carry|92
+Leviathan|tank|94
+Lan|support|94
+Odysseus|carry|92
+Velufira|carry|93
+Hybris|support|96
+Kyno|carry|87
+`
 };
 
-/* =========================================
-   HERO SETUP
-========================================= */
-
-const frontRoles = new Set(["tank", "control"]);
+/* HERO CATALOG */
 
 const heroes = [];
 
 for (const faction of factionOrder) {
-  for (const entry of heroGroups[faction]) {
-    const [name, role, rating] = entry.split("|");
+  const entries = heroGroups[faction].trim().split("\n");
 
-    // Prevent duplicate names in the catalog.
-    if (heroes.some(h => h.name === name)) continue;
+  for (const entry of entries) {
+    const [name, role, rating] = entry.trim().split("|");
+
+    if (!name || heroes.some(h => h.name === name)) continue;
 
     heroes.push({
       name,
       faction,
       role,
-      score: Number(rating),
-      pos: frontRoles.has(role) ? "front" : "back"
+      score:Number(rating),
+      pos:["tank","control"].includes(role) ? "front" : "back"
     });
   }
 }
 
-const byName = new Map(
-  heroes.map(hero => [hero.name, hero])
-);
-
+const byName = new Map(heroes.map(h => [h.name,h]));
 const $ = id => document.getElementById(id);
 
 const ascensions = [
-  "Common",
-  "Rare",
-  "Rare+",
-  "Elite",
-  "Elite+",
-  "Legendary",
-  "Legendary+",
-  "Mythic",
-  "Mythic+",
+  "Common","Rare","Rare+",
+  "Elite","Elite+",
+  "Legendary","Legendary+",
+  "Mythic","Mythic+",
   "Ascended",
-  "Ascended 1★",
-  "Ascended 2★",
-  "Ascended 3★",
-  "Ascended 4★",
-  "Ascended 5★"
+  "Ascended 1★","Ascended 2★","Ascended 3★",
+  "Ascended 4★","Ascended 5★"
 ];
 
 const storageKey = "afk-mobile-v2";
-
 let owned = {};
 
 try {
-  const saved = JSON.parse(
-    localStorage.getItem(storageKey) || "{}"
-  );
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
 
-  if (saved && typeof saved === "object") {
-    for (const [name, value] of Object.entries(saved)) {
-      if (!byName.has(name)) continue;
+  for (const [name,value] of Object.entries(saved)) {
+    if (!byName.has(name)) continue;
 
-      owned[name] = {
-        asc: ascensions.includes(value.asc)
-          ? value.asc
-          : "Elite",
-
-        level: Math.max(
-          1,
-          Math.min(999, Number(value.level) || 1)
-        )
-      };
-    }
+    owned[name] = {
+      asc:ascensions.includes(value.asc) ? value.asc : "Elite",
+      level:Math.max(1,Math.min(999,Number(value.level)||1))
+    };
   }
-} catch (error) {
-  console.warn("Could not load saved roster.");
+} catch(error) {
+  console.warn("Could not load roster");
 }
 
 function saveRoster() {
-  localStorage.setItem(storageKey, JSON.stringify(owned));
+  localStorage.setItem(storageKey,JSON.stringify(owned));
 }
 
-/* =========================================
-   ASCENSION COLOURS
-========================================= */
+/* ASCENSION */
 
 function ascensionClass(value) {
-  if (!value) return "asc-elite";
+  if (value?.startsWith("Ascended ")) return "asc-star";
 
-  if (value.startsWith("Ascended ")) {
-    return "asc-star";
-  }
+  const classes = {
+    "Common":"asc-common",
+    "Rare":"asc-rare",
+    "Rare+":"asc-rare-plus",
+    "Elite":"asc-elite",
+    "Elite+":"asc-elite-plus",
+    "Legendary":"asc-legendary",
+    "Legendary+":"asc-legendary-plus",
+    "Mythic":"asc-mythic",
+    "Mythic+":"asc-mythic-plus",
+    "Ascended":"asc-ascended"
+  };
 
-  return {
-    "Common": "asc-common",
-    "Rare": "asc-rare",
-    "Rare+": "asc-rare-plus",
-    "Elite": "asc-elite",
-    "Elite+": "asc-elite-plus",
-    "Legendary": "asc-legendary",
-    "Legendary+": "asc-legendary-plus",
-    "Mythic": "asc-mythic",
-    "Mythic+": "asc-mythic-plus",
-    "Ascended": "asc-ascended"
-  }[value] || "asc-elite";
+  return classes[value] || "asc-elite";
 }
 
-/* =========================================
-   HERO PORTRAITS
-========================================= */
+/* PORTRAITS */
 
 function portrait(name) {
   const image = document.createElement("img");
@@ -1083,26 +1068,22 @@ function portrait(name) {
   image.alt = name;
   image.loading = "lazy";
 
-  const slug = name
-    .toLowerCase()
-    .replace(/^awakened /, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const slug = name.toLowerCase()
+    .replace(/^awakened /,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
 
   image.src =
     "https://www.afk.global/images/characters/afk-arena/portrait/" +
-    slug +
-    ".webp";
+    slug + ".webp";
 
   image.onerror = () => {
     const fallback = document.createElement("span");
 
     fallback.className = "portrait avatar";
-
-    fallback.textContent = name
-      .split(" ")
+    fallback.textContent = name.split(" ")
       .map(word => word[0])
-      .slice(0, 2)
+      .slice(0,2)
       .join("");
 
     image.replaceWith(fallback);
@@ -1111,13 +1092,11 @@ function portrait(name) {
   return image;
 }
 
-/* =========================================
-   NAVIGATION
-========================================= */
+/* NAVIGATION */
 
 function showPage(id) {
   document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === id);
+    page.classList.toggle("active",page.id === id);
   });
 
   document.querySelectorAll("nav button").forEach(button => {
@@ -1127,31 +1106,27 @@ function showPage(id) {
     );
   });
 
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     showPage(button.dataset.page);
   });
 });
 
-/* =========================================
-   FACTION FILTERS
-========================================= */
+/* FACTION FILTERS */
 
 let selectedFaction = "all";
 
 function renderFactionFilters() {
   const container = $("factionFilters");
-
   container.replaceChildren();
 
   const allButton = document.createElement("button");
 
   allButton.className =
-    "faction-btn" +
-    (selectedFaction === "all" ? " active" : "");
+    "faction-btn" + (selectedFaction === "all" ? " active" : "");
 
   allButton.textContent = "All";
 
@@ -1163,28 +1138,21 @@ function renderFactionFilters() {
 
   container.append(allButton);
 
-  for (const faction of factions) {
+  for (const [name,icon,label] of factions) {
     const button = document.createElement("button");
 
     button.className =
-      "faction-btn" +
-      (selectedFaction === faction.name ? " active" : "");
+      "faction-btn" + (selectedFaction === name ? " active" : "");
 
-    const icon = document.createElement("span");
+    const iconElement = document.createElement("span");
 
-    icon.className =
-      "faction-icon faction-" + faction.name;
+    iconElement.className = "faction-icon faction-" + name;
+    iconElement.textContent = icon;
 
-    icon.textContent = faction.icon;
-
-    const label = document.createElement("span");
-    label.textContent = faction.label;
-
-    button.append(icon, label);
+    button.append(iconElement,document.createTextNode(label));
 
     button.onclick = () => {
-      selectedFaction = faction.name;
-
+      selectedFaction = name;
       renderFactionFilters();
       renderGallery();
     };
@@ -1193,18 +1161,13 @@ function renderFactionFilters() {
   }
 }
 
-/* =========================================
-   HERO GALLERY
-========================================= */
+/* HERO SELECTION */
 
 function toggleHero(name) {
   if (owned[name]) {
     delete owned[name];
   } else {
-    owned[name] = {
-      asc: "Elite",
-      level: 1
-    };
+    owned[name] = {asc:"Elite",level:1};
   }
 
   saveRoster();
@@ -1213,41 +1176,26 @@ function toggleHero(name) {
 
 function renderGallery() {
   const gallery = $("gallery");
-
   gallery.replaceChildren();
 
-  const query = $("search").value
-    .toLowerCase()
-    .trim();
-
+  const query = $("search").value.toLowerCase().trim();
   const ownership = $("ownershipFilter").value;
 
   const filtered = heroes.filter(hero => {
-    const matchesName = hero.name
-      .toLowerCase()
-      .includes(query);
-
-    const matchesFaction =
-      selectedFaction === "all" ||
-      hero.faction === selectedFaction;
-
-    const matchesOwnership =
-      ownership === "all" ||
-      (ownership === "owned" && owned[hero.name]) ||
-      (ownership === "missing" && !owned[hero.name]);
-
-    return matchesName &&
-      matchesFaction &&
-      matchesOwnership;
+    return hero.name.toLowerCase().includes(query) &&
+      (selectedFaction === "all" ||
+       hero.faction === selectedFaction) &&
+      (ownership === "all" ||
+       (ownership === "owned" && owned[hero.name]) ||
+       (ownership === "missing" && !owned[hero.name]));
   });
 
   for (const hero of filtered) {
     const button = document.createElement("button");
 
+    // No rarity colours in selection.
     button.className =
-      "hero " +
-      ascensionClass(owned[hero.name]?.asc || "Elite") +
-      (owned[hero.name] ? " selected" : "");
+      "hero" + (owned[hero.name] ? " selected" : "");
 
     button.setAttribute(
       "aria-pressed",
@@ -1256,12 +1204,12 @@ function renderGallery() {
 
     button.append(portrait(hero.name));
 
-    const name = document.createElement("span");
+    const label = document.createElement("span");
 
-    name.className = "hero-name";
-    name.textContent = hero.name;
+    label.className = "hero-name";
+    label.textContent = hero.name;
 
-    button.append(name);
+    button.append(label);
 
     if (owned[hero.name]) {
       const check = document.createElement("span");
@@ -1273,7 +1221,6 @@ function renderGallery() {
     }
 
     button.onclick = () => toggleHero(hero.name);
-
     gallery.append(button);
   }
 
@@ -1282,32 +1229,35 @@ function renderGallery() {
   }
 }
 
-$("search").addEventListener("input", renderGallery);
+$("search").addEventListener("input",renderGallery);
+$("ownershipFilter").addEventListener("change",renderGallery);
 
-$("ownershipFilter").addEventListener(
-  "change",
-  renderGallery
-);
-
-/* =========================================
-   ROSTER
-========================================= */
+/* ROSTER WITH SEARCH */
 
 function renderRoster() {
   const container = $("roster");
-
   container.replaceChildren();
 
-  for (const name of Object.keys(owned)) {
+  const query = $("rosterSearch").value.toLowerCase().trim();
+
+  const matching = Object.keys(owned).filter(name => {
+    const hero = byName.get(name);
+
+    return name.toLowerCase().includes(query) ||
+      hero?.faction.toLowerCase().includes(query);
+  });
+
+  $("rosterCount").textContent =
+    matching.length + " of " +
+    Object.keys(owned).length + " heroes";
+
+  for (const name of matching) {
     const hero = byName.get(name);
     const value = owned[name];
 
-    if (!hero) continue;
-
     const card = document.createElement("div");
 
-    card.className =
-      "owned " + ascensionClass(value.asc);
+    card.className = "owned " + ascensionClass(value.asc);
 
     card.append(portrait(name));
 
@@ -1319,15 +1269,11 @@ function renderRoster() {
     const subtitle = document.createElement("span");
 
     subtitle.className = "sub";
-
     subtitle.textContent =
-      factionIcon(hero.faction) +
-      " " +
-      hero.faction +
-      " · " +
-      hero.role;
+      factionIcon(hero.faction) + " " +
+      hero.faction + " · " + hero.role;
 
-    content.append(title, subtitle);
+    content.append(title,subtitle);
 
     const settings = document.createElement("div");
     settings.className = "settings";
@@ -1369,7 +1315,7 @@ function renderRoster() {
     levelInput.onchange = () => {
       value.level = Math.max(
         1,
-        Math.min(999, Number(levelInput.value) || 1)
+        Math.min(999,Number(levelInput.value)||1)
       );
 
       saveRoster();
@@ -1377,138 +1323,102 @@ function renderRoster() {
     };
 
     levelLabel.append(levelInput);
-
-    settings.append(ascLabel, levelLabel);
-
+    settings.append(ascLabel,levelLabel);
     content.append(settings);
-
     card.append(content);
 
     const remove = document.createElement("button");
 
     remove.className = "remove";
     remove.textContent = "×";
-    remove.setAttribute("aria-label", "Remove " + name);
-
+    remove.setAttribute("aria-label","Remove " + name);
     remove.onclick = () => toggleHero(name);
 
     card.append(remove);
-
     container.append(card);
   }
 
-  if (!Object.keys(owned).length) {
-    container.textContent =
-      "Your roster is empty. Select heroes in the Heroes tab.";
+  if (!matching.length) {
+    container.textContent = "No matching heroes in your roster.";
   }
 }
 
-/* =========================================
-   TEAM SYNERGIES
-========================================= */
+$("rosterSearch").addEventListener("input",renderRoster);
+
+/* SYNERGIES */
 
 const synergyPairs = [
-  ["Rowan", "Scarlet", 15],
-  ["Palmer", "Scarlet", 16],
-  ["Jerome", "Scarlet", 12],
-
-  ["Ivan", "Daimon", 24],
-  ["Ivan", "Randle", 19],
-
-  ["Brutus", "Scarlet", 9],
-  ["Brutus", "Eorin", 9],
-
-  ["Rowan", "Palmer", 7],
-
-  ["Eironn", "Skriath", 20],
-  ["Eironn", "Raku", 13],
-
-  ["Lyca", "Eorin", 13],
-
-  ["Albedo", "Ainz Ooal Gown", 20],
-  ["Alna", "Grezhul", 19],
-
-  ["Liberta", "Lucilla", 22],
-
-  ["Awakened Shemira", "Ivan", 15],
-
-  ["Rosaline", "Scarlet", 10]
+  ["Rowan","Scarlet",15],
+  ["Palmer","Scarlet",16],
+  ["Jerome","Scarlet",12],
+  ["Ivan","Daimon",24],
+  ["Ivan","Randle",19],
+  ["Brutus","Scarlet",9],
+  ["Brutus","Eorin",9],
+  ["Rowan","Palmer",7],
+  ["Eironn","Skriath",20],
+  ["Eironn","Raku",13],
+  ["Lyca","Eorin",13],
+  ["Albedo","Ainz Ooal Gown",20],
+  ["Alna","Grezhul",19],
+  ["Liberta","Lucilla",22],
+  ["Awakened Shemira","Ivan",15],
+  ["Rosaline","Scarlet",10]
 ];
 
 function synergyInfo(team) {
   const names = new Set(team.map(hero => hero.name));
-
   const reasons = [];
-
   let bonus = 0;
 
-  for (const [a, b, points] of synergyPairs) {
+  for (const [a,b,points] of synergyPairs) {
     if (names.has(a) && names.has(b)) {
       bonus += points;
-
-      reasons.push(
-        a + " + " + b + ": strong synergy"
-      );
+      reasons.push(a + " + " + b + ": strong synergy");
     }
   }
 
-  const carries = team.filter(
-    hero => hero.role === "carry"
-  ).length;
-
-  const supports = team.filter(
-    hero => hero.role === "support"
-  ).length;
-
-  const tanks = team.filter(
-    hero => hero.role === "tank"
-  ).length;
+  const carries = team.filter(h => h.role === "carry").length;
+  const supports = team.filter(h => h.role === "support").length;
+  const tanks = team.filter(h => h.role === "tank").length;
 
   if (carries >= 1 && supports >= 1 && tanks >= 1) {
     bonus += 10;
-
-    reasons.push(
-      "Balanced damage, protection and support"
-    );
+    reasons.push("Balanced damage, protection and support");
   }
 
   if (supports >= 2 && carries >= 1) {
     bonus += 6;
-
-    reasons.push(
-      "Multiple supports strengthen your main damage dealer"
-    );
+    reasons.push("Multiple supports strengthen your main carry");
   }
 
   if (carries === 0) bonus -= 30;
   if (supports === 0) bonus -= 18;
   if (tanks === 0) bonus -= 12;
+  if (carries > 2) bonus -= 10 * (carries - 2);
 
-  if (carries > 2) {
-    bonus -= 10 * (carries - 2);
-  }
-
-  return { bonus, reasons };
+  return {bonus,reasons};
 }
 
-/* =========================================
-   TEAM SCORING
-========================================= */
+/* TEAM SCORING */
 
 function teamScore(team) {
-  const ignore = $("ignoreLevels").checked;
+  const ignoreLevels = $("ignoreLevels").checked;
+  const ignoreAscensions = $("ignoreAscensions").checked;
 
   let score = 0;
 
   for (const hero of team) {
     score += hero.score;
 
-    if (!ignore) {
-      const value = owned[hero.name];
+    const value = owned[hero.name];
 
-      score +=
-        ascensions.indexOf(value.asc) * 1.5 +
-        Math.min(value.level, 400) * 0.055;
+    if (!ignoreLevels) {
+      score += Math.min(value.level,400) * 0.055;
+    }
+
+    if (!ignoreAscensions) {
+      score += ascensions.indexOf(value.asc) * 1.5;
     }
   }
 
@@ -1516,19 +1426,14 @@ function teamScore(team) {
 
   for (const hero of team) {
     factionCounts[hero.faction] =
-      (factionCounts[hero.faction] || 0) + 1;
+      (factionCounts[hero.faction]||0) + 1;
   }
 
-  const maxFaction = Math.max(
-    ...Object.values(factionCounts)
-  );
+  const maxFaction = Math.max(...Object.values(factionCounts));
 
   if (maxFaction >= 3) {
-    score += maxFaction === 5
-      ? 15
-      : maxFaction === 4
-        ? 11
-        : 7;
+    score += maxFaction === 5 ? 15 :
+             maxFaction === 4 ? 11 : 7;
   }
 
   score += synergyInfo(team).bonus;
@@ -1536,36 +1441,31 @@ function teamScore(team) {
   return score;
 }
 
-/* =========================================
-   GENERATE COMBINATIONS
-========================================= */
+/* COMBINATIONS */
 
-function combinations(items, count) {
+function combinations(items,count) {
   const results = [];
 
-  function recurse(start, chosen) {
+  function recurse(start,chosen) {
     if (chosen.length === count) {
       results.push(chosen);
       return;
     }
 
     for (
-      let i = start;
-      i <= items.length - (count - chosen.length);
+      let i=start;
+      i<=items.length-(count-chosen.length);
       i++
     ) {
-      recurse(i + 1, [...chosen, items[i]]);
+      recurse(i+1,[...chosen,items[i]]);
     }
   }
 
-  recurse(0, []);
-
+  recurse(0,[]);
   return results;
 }
 
-/* =========================================
-   BUILD TEAM
-========================================= */
+/* BUILD TEAM */
 
 function buildTeam() {
   const selected = Object.keys(owned)
@@ -1574,13 +1474,13 @@ function buildTeam() {
 
   const front = selected
     .filter(hero => hero.pos === "front")
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 22);
+    .sort((a,b) => b.score-a.score)
+    .slice(0,22);
 
   const back = selected
     .filter(hero => hero.pos === "back")
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 26);
+    .sort((a,b) => b.score-a.score)
+    .slice(0,26);
 
   if (front.length < 2 || back.length < 3) {
     $("teamMessage").textContent =
@@ -1593,13 +1493,9 @@ function buildTeam() {
   let bestTeam = null;
   let bestScore = -Infinity;
 
-  const frontOptions = combinations(front, 2);
-  const backOptions = combinations(back, 3);
-
-  for (const f of frontOptions) {
-    for (const b of backOptions) {
-      const team = [...f, ...b];
-
+  for (const f of combinations(front,2)) {
+    for (const b of combinations(back,3)) {
+      const team = [...f,...b];
       const score = teamScore(team);
 
       if (score > bestScore) {
@@ -1612,35 +1508,29 @@ function buildTeam() {
   const formation = $("formation");
   formation.replaceChildren();
 
-  bestTeam.forEach((hero, index) => {
+  bestTeam.forEach((hero,index) => {
     const slot = document.createElement("div");
     slot.className = "slot";
 
     slot.append(portrait(hero.name));
 
     const info = document.createElement("div");
-
     const title = document.createElement("strong");
 
     title.textContent =
       (index < 2
-        ? "Front " + (index + 1)
-        : "Back " + (index - 1)) +
-      " · " +
-      hero.name;
+        ? "Front " + (index+1)
+        : "Back " + (index-1)) +
+      " · " + hero.name;
 
     const subtitle = document.createElement("small");
 
     subtitle.textContent =
-      factionIcon(hero.faction) +
-      " " +
-      hero.faction +
-      " · " +
-      hero.role;
+      factionIcon(hero.faction) + " " +
+      hero.faction + " · " + hero.role;
 
-    info.append(title, subtitle);
+    info.append(title,subtitle);
     slot.append(info);
-
     formation.append(slot);
   });
 
@@ -1648,15 +1538,13 @@ function buildTeam() {
     "Recommended Campaign formation";
 
   const synergy = synergyInfo(bestTeam);
-
   const explanation = $("teamWhy");
+
   explanation.hidden = false;
   explanation.replaceChildren();
 
   const heading = document.createElement("strong");
   heading.textContent = "Why this team works";
-
-  explanation.append(heading);
 
   const list = document.createElement("ul");
 
@@ -1664,44 +1552,29 @@ function buildTeam() {
     ? synergy.reasons
     : ["Strong available heroes with compatible roles"];
 
-  reasons.forEach(reason => {
+  for (const reason of reasons) {
     const item = document.createElement("li");
     item.textContent = reason;
     list.append(item);
-  });
+  }
 
-  explanation.append(list);
-
+  explanation.append(heading,list);
   showPage("teamPage");
 }
 
-$("buildTeam").addEventListener("click", buildTeam);
+$("buildTeam").addEventListener("click",buildTeam);
 
-/* =========================================
-   WISHLIST
-========================================= */
+/* WISHLIST */
 
 const wishlist = {
-  Lightbearer: [
-    "Jerome", "Palmer", "Rowan", "Scarlet", "Raine"
-  ],
-
-  Mauler: [
-    "Naroko", "Anasta", "Brutus", "Kren", "Skriath"
-  ],
-
-  Wilder: [
-    "Tamrus", "Trishea", "Nevanthi", "Mishka", "Lyca"
-  ],
-
-  Graveborn: [
-    "Randle", "Ivan", "Daimon", "Silas", "Grezhul"
-  ]
+  Lightbearer:["Jerome","Palmer","Rowan","Scarlet","Raine"],
+  Mauler:["Naroko","Anasta","Brutus","Kren","Skriath"],
+  Wilder:["Tamrus","Trishea","Nevanthi","Mishka","Lyca"],
+  Graveborn:["Randle","Ivan","Daimon","Silas","Grezhul"]
 };
 
 function renderWishlist() {
   const container = $("wishlistGrid");
-
   container.replaceChildren();
 
   for (const faction of factionOrder) {
@@ -1717,45 +1590,34 @@ function renderWishlist() {
 
     group.append(heading);
 
-    wishlist[faction].forEach((name, index) => {
+    wishlist[faction].forEach((name,index) => {
       const row = document.createElement("div");
       row.className = "wishHero";
 
       row.append(portrait(name));
 
       const info = document.createElement("div");
-
       const title = document.createElement("strong");
 
-      title.textContent =
-        (index + 1) + ". " + name;
+      title.textContent = (index+1) + ". " + name;
 
       const subtitle = document.createElement("div");
-
       subtitle.className = "sub";
 
       subtitle.textContent = owned[name]
         ? "Owned · consider more copies"
         : "Not in roster";
 
-      info.append(title, subtitle);
-
+      info.append(title,subtitle);
       row.append(info);
 
       const button = document.createElement("button");
 
-      button.textContent = owned[name]
-        ? "Owned"
-        : "+ Add";
-
+      button.textContent = owned[name] ? "Owned" : "+ Add";
       button.disabled = Boolean(owned[name]);
 
       button.onclick = () => {
-        owned[name] = {
-          asc: "Elite",
-          level: 1
-        };
-
+        owned[name] = {asc:"Elite",level:1};
         saveRoster();
         renderAll();
       };
@@ -1768,30 +1630,26 @@ function renderWishlist() {
   }
 }
 
-/* =========================================
-   EXPORT / IMPORT
-========================================= */
+/* EXPORT */
 
 $("exportRoster").onclick = () => {
   const backup = {
-    format: "afk-team-builder-roster",
-    version: 1,
-    exportedAt: new Date().toISOString(),
-
-    heroes: Object.entries(owned).map(([name, value]) => ({
+    format:"afk-team-builder-roster",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    heroes:Object.entries(owned).map(([name,value]) => ({
       name,
-      ascension: value.asc,
-      level: value.level
+      ascension:value.asc,
+      level:value.level
     }))
   };
 
   const blob = new Blob(
-    [JSON.stringify(backup, null, 2)],
-    { type: "application/json" }
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
   );
 
   const url = URL.createObjectURL(blob);
-
   const link = document.createElement("a");
 
   link.href = url;
@@ -1801,11 +1659,12 @@ $("exportRoster").onclick = () => {
   link.click();
   link.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url),1000);
 
-  $("backupStatus").textContent =
-    "Roster backup downloaded.";
+  $("backupStatus").textContent = "Roster backup downloaded.";
 };
+
+/* IMPORT */
 
 $("importRoster").onclick = () => {
   $("importFile").value = "";
@@ -1814,11 +1673,10 @@ $("importRoster").onclick = () => {
 
 $("importFile").onchange = async event => {
   const file = event.target.files?.[0];
-
   if (!file) return;
 
   try {
-    if (file.size > 1024 * 1024) {
+    if (file.size > 1024*1024) {
       throw new Error("Backup file is too large.");
     }
 
@@ -1840,7 +1698,6 @@ $("importFile").onchange = async event => {
 
     for (const hero of backup.heroes) {
       if (!byName.has(hero.name)) continue;
-
       if (!ascensions.includes(hero.ascension)) continue;
 
       const level = Number(hero.level);
@@ -1852,7 +1709,7 @@ $("importFile").onchange = async event => {
       ) continue;
 
       owned[hero.name] = {
-        asc: hero.ascension,
+        asc:hero.ascension,
         level
       };
 
@@ -1865,32 +1722,23 @@ $("importFile").onchange = async event => {
     $("backupStatus").textContent =
       "Imported " + imported + " heroes.";
 
-  } catch (error) {
+  } catch(error) {
     $("backupStatus").textContent =
       "Import failed: " + error.message;
   }
 };
 
-/* =========================================
-   EXTRA CONTROLS
-========================================= */
+/* EXTRA CONTROLS */
 
 $("sample").onclick = () => {
   const previous = [
-    "Brutus",
-    "Eironn",
-    "Eorin",
-    "Rowan",
-    "Shemira",
-    "Thoran"
+    "Brutus","Eironn","Eorin",
+    "Rowan","Shemira","Thoran"
   ];
 
   previous.forEach(name => {
     if (!owned[name]) {
-      owned[name] = {
-        asc: "Elite",
-        level: 1
-      };
+      owned[name] = {asc:"Elite",level:1};
     }
   });
 
@@ -1899,32 +1747,26 @@ $("sample").onclick = () => {
 };
 
 $("clearRoster").onclick = () => {
-  if (!confirm("Remove all heroes from your roster?")) {
-    return;
-  }
+  if (!confirm("Remove all heroes from your roster?")) return;
 
   owned = {};
-
   saveRoster();
   renderAll();
 
   $("formation").replaceChildren();
   $("teamWhy").hidden = true;
+
   $("teamMessage").textContent =
-    "Select at least five heroes to build a team.";
+    "Select at least five heroes.";
 };
 
-/* =========================================
-   RENDER
-========================================= */
+/* RENDER */
 
 function renderAll() {
   const count = Object.keys(owned).length;
 
   $("heroCount").textContent = "(" + count + ")";
-
-  $("selectedCount").textContent =
-    count + " selected";
+  $("selectedCount").textContent = count + " selected";
 
   renderGallery();
   renderRoster();
