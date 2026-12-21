@@ -1,13 +1,323 @@
-<!doctype html><html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#131c30"><title>AFK Arena · Mobile Team Builder</title><style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#f3f6ff;font:15px system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd77d;outline-offset:2px}.wrap{max-width:900px;margin:auto;padding:16px 14px 105px}h1{font-size:clamp(23px,6vw,34px);margin:8px 0}h2{font-size:19px;margin:0 0 12px}.sub{color:#b9c6dc;font-size:13px;line-height:1.5}.panel{background:#1d2b40;border:1px solid #354965;border-radius:16px;padding:15px;margin:15px 0}.toolbar{display:grid;grid-template-columns:1fr 135px;gap:9px}.toolbar input,.toolbar select,.settings select,.settings input{width:100%;min-height:45px;background:#101d30;color:#fff;border:1px solid #5b6d87;border-radius:10px;padding:10px}.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 12px}.tabs button{white-space:nowrap;border:1px solid #526783;border-radius:20px;background:#283b56;color:#fff;padding:9px 13px}.tabs .active{background:#c99d4a;color:#18202e;font-weight:700}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;max-height:440px;overflow:auto;overscroll-behavior:contain}.hero{border:1px solid #435876;background:#253751;color:#fff;border-radius:13px;padding:8px 5px;min-height:133px;display:flex;align-items:center;flex-direction:column;gap:6px;position:relative}.hero img,.portrait{width:68px;height:68px;object-fit:cover;border-radius:11px;background:#101827;border:2px solid #c5a369}.hero .name{font-size:12px;line-height:1.2;overflow-wrap:anywhere}.hero.selected{border:2px solid #74e3b1;background:#20463f}.check{position:absolute;top:4px;right:7px;color:#8dffd0;font-weight:900}.avatar{display:inline-flex;justify-content:center;align-items:center;color:#f7d997;font-weight:800}.roster{display:grid;gap:10px}.owned{display:grid;grid-template-columns:48px 1fr 42px;gap:10px;align-items:center;background:#152238;border:1px solid #354862;border-radius:12px;padding:10px}.owned .portrait{width:46px;height:46px}.owned strong{display:block;font-size:14px}.settings{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:7px}.settings label{font-size:11px;color:#b9c6dc}.settings input,.settings select{min-height:40px;padding:6px}.remove{border:0;background:#49303b;color:#ffb3bb;border-radius:10px;min-height:44px;font-size:22px}.action{border:0;background:#d2a44d;color:#182034;font-weight:800;padding:14px;border-radius:12px;min-height:50px}.secondary{border:1px solid #637692;background:#263952;color:#fff;border-radius:11px;padding:10px}.actions{display:flex;gap:9px;flex-wrap:wrap}.switch{display:flex;align-items:center;gap:9px;padding:12px 0}.switch input{width:20px;height:20px}.formation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.slot{background:#153e3b;border:1px solid #4b9583;border-radius:12px;padding:10px;display:flex;gap:9px;align-items:center;min-width:0}.slot .portrait{width:48px;height:48px;flex-shrink:0}.slot b{font-size:13px}.slot small{display:block;color:#b7d6d0}.back{grid-column:auto}.notice{color:#f1ce8d;font-size:13px;line-height:1.5}.sticky{position:fixed;bottom:0;left:0;right:0;background:#152238ee;backdrop-filter:blur(10px);border-top:1px solid #445977;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));z-index:5}.sticky>div{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px}.sticky .action{flex:1}.count{white-space:nowrap;font-weight:700;color:#d4e7ff}.empty{color:#b5c6db;font-size:13px}@media(max-width:420px){.wrap{padding:12px 10px 110px}.panel{padding:12px}.toolbar{grid-template-columns:1fr 105px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hero{min-height:125px}.hero img{width:62px;height:62px}.formation{grid-template-columns:1fr}.slot{padding:9px}.owned{grid-template-columns:43px 1fr 39px;gap:7px}.settings{grid-template-columns:1fr 78px}}@media(min-width:700px){.roster{grid-template-columns:1fr 1fr}}.wishlistGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.wishFaction{background:#142238;border:1px solid #425978;border-radius:12px;padding:12px}.wishFaction h3{margin:0 0 10px;font-size:16px;color:#f3d18d}.wishHero{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #2b405c}.wishHero:last-child{border-bottom:0}.wishHero .portrait{width:42px;height:42px;flex-shrink:0}.wishHero strong{font-size:13px}.wishHero small{display:block;color:#b4c8df;font-size:11px}.wishHero button{margin-left:auto;border:1px solid #526987;background:#263952;color:white;border-radius:8px;min-width:54px;min-height:38px}.wishHero button:disabled{opacity:.55} .mainNav{position:sticky;top:0;z-index:10;background:#17243a;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(8px,calc((100vw - 900px)/2));border-bottom:1px solid #4b607d}.mainNav button{border:0;background:#263952;color:#dce7f7;border-radius:10px;min-height:46px;font-size:13px;font-weight:700}.mainNav button.active{background:#d2a44d;color:#182034}.wrap{padding-top:8px;padding-bottom:92px}.page{display:none;margin:0;min-height:0}.page.activePage{display:block}.gallery{max-height:calc(100dvh - 330px);min-height:160px}.roster{max-height:calc(100dvh - 300px);overflow:auto}.wishlistGrid{max-height:calc(100dvh - 260px);overflow:auto}.sticky{position:fixed}.teamWhy{background:#152a40;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;color:#d8e7f6;line-height:1.6}.teamWhy b{color:#f1d18b}@media(max-width:420px){.mainNav button{font-size:12px;padding:5px}.gallery{max-height:calc(100dvh - 300px)}.wrap{padding-bottom:95px}} </style></head><body><nav class="mainNav" aria-label="App sections"><button type="button" data-page="selectPage" class="active">Heroes</button><button type="button" data-page="rosterPanel">Roster</button><button type="button" data-page="resultPanel">Team</button><button type="button" data-page="wishlistPanel">Wishlist</button></nav><main class="wrap"><h1>⚔️ AFK Arena Team Builder · Synergy Edition</h1><p class="sub">Tap heroes to add them, enter their ascension and level, then build a suggested Campaign team. Your roster is saved on this device.</p><section class="panel page activePage" id="selectPage"><h2>1 · Select heroes <span id="countTop" class="sub"></span></h2><div class="toolbar"><input id="search" type="search" placeholder="Search hero name" aria-label="Search heroes"><select id="faction" aria-label="Filter faction"><option value="">All factions</option></select></div><div class="tabs" id="tabs"><button type="button" class="active" data-tab="all">All heroes</button><button type="button" data-tab="owned">My heroes</button><button type="button" data-tab="missing">Not owned</button></div><div id="gallery" class="gallery"></div><p class="sub">Portraits are fetched from AFK Global where available. Initials are shown if an image is unavailable.</p></section><section class="panel page" id="rosterPanel"><h2>2 · Your roster</h2><div class="actions"><button type="button" class="secondary" id="sample">Load previous team</button><button type="button" class="secondary" id="clear">Clear all</button><button type="button" class="secondary" id="exportRoster">⬇ Export roster</button><button type="button" class="secondary" id="importRoster">⬆ Import roster</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><p id="backupStatus" class="sub" role="status" aria-live="polite">Export a backup before changing phones or clearing browser data. Import merges heroes into your current roster.</p><div id="roster" class="roster" style="margin-top:12px"></div><label class="switch"><input type="checkbox" id="ignore" checked> Ignore levels and ascension when choosing</label></section><section class="panel page" id="resultPanel"><h2>3 · Recommended formation</h2><p id="message" class="notice" aria-live="polite">Select at least five heroes to begin.</p><div id="formation" class="formation"></div><div id="teamWhy" class="teamWhy" hidden></div><p class="sub">Uses approximate hero ratings, named hero-pair synergies, team roles, two frontline slots, three backline slots, and faction bonuses. The expanded catalog contains 224 hero names, including some provisional ratings; it does not model matchups, equipment, pets, or all patch mechanics. Treat it as a starting point, not a guaranteed optimal team.</p></section><section class="panel page" id="wishlistPanel"><h2>4 · Suggested Tavern Wishlist</h2><p class="sub">Five candidates per standard faction for early-to-mid Campaign progression. Owning one copy does not mean a hero is finished: keep important heroes until you have enough copies to ascend them. These are suggested priorities, not a live patch-specific tier list.</p><div id="wishlistGrid" class="wishlistGrid"></div><p class="sub">Normal Tavern wishlist: Lightbearers, Maulers, Wilders and Graveborn. Celestial, Hypogean, Awakened and Dimensional heroes use different acquisition systems. Rankings are approximate and should be reviewed after game updates.</p><p class="sub">Reference: <a href="https://afk.guide/hero-wishlist/" target="_blank" rel="noopener" style="color:#f4ce81">AFK Arena wishlist guide</a>.</p></section></main><div class="sticky"><div><span id="count" class="count">0 selected</span><button id="build" class="action" type="button">✨ Build best team</button></div></div><script>const RAW="Brutus|Mauler|front|tank|85;Thoran|Graveborn|front|tank|73;Eironn|Wilder|front|control|81;Eorin|Wilder|back|carry|87;Rowan|Lightbearer|back|support|91;Shemira|Graveborn|back|carry|61;Daimon|Graveborn|front|carry|93;Ivan|Graveborn|back|support|97;Lyca|Wilder|back|support|83;Mirael|Lightbearer|back|carry|49;Scarlet|Lightbearer|back|carry|84;Jerome|Lightbearer|front|support|89;Palmer|Lightbearer|back|support|89;Rosaline|Lightbearer|back|support|79;Lucius|Lightbearer|front|tank|68;Belinda|Lightbearer|back|carry|60;Ferael|Graveborn|back|control|78;Grezhul|Graveborn|front|tank|82;Silas|Graveborn|back|support|87;Oden|Graveborn|back|control|84;Randle|Graveborn|back|carry|89;Nara|Graveborn|front|control|65;Hodgkin|Graveborn|front|tank|75;Mishka|Wilder|front|tank|85;Tasi|Wilder|back|control|76;Nemora|Wilder|back|support|68;Raku|Wilder|back|carry|80;Saurus|Wilder|front|carry|74;Lorsan|Wilder|back|support|72;Astar|Mauler|back|support|76;Kren|Mauler|back|carry|79;Skriath|Mauler|back|control|77;Anasta|Mauler|front|tank|84;Antandra|Mauler|front|tank|68;Wu Kong|Celestial|front|carry|63;Talene|Celestial|back|support|84;Liberta|Celestial|back|support|97;Alna|Celestial|front|tank|94;Mortas|Hypogean|back|support|79;Lucretia|Hypogean|front|carry|83;Awakened Shemira|Graveborn|front|tank|98;Awakened Belinda|Lightbearer|back|carry|95;Awakened Lyca|Wilder|back|carry|96;Awakened Solise|Wilder|back|support|91;Awakened Athalia|Celestial|front|carry|95;Ainz Ooal Gown|Dimensional|back|carry|83;Albedo|Dimensional|front|tank|84;Joan of Arc|Dimensional|front|support|83;Estrilda|Lightbearer|front|tank|69;Raine|Lightbearer|back|support|72;Fawkes|Lightbearer|back|control|71;Cecilia|Lightbearer|back|carry|72;Eluard|Lightbearer|back|support|67;Peggy|Lightbearer|back|support|69;Sonja|Lightbearer|front|tank|75;Morrow|Lightbearer|back|control|69;Hogan|Lightbearer|front|tank|40;Angelo|Lightbearer|back|support|40;Skreg|Mauler|front|tank|74;Warek|Mauler|front|carry|65;Safiya|Mauler|back|carry|73;Numisu|Mauler|back|support|63;Vurk|Mauler|back|carry|66;Khasos|Mauler|front|carry|59;Tidus|Mauler|front|carry|69;Drez|Mauler|back|carry|69;Crassio|Mauler|back|carry|74;Naroko|Mauler|front|tank|88;Ogi|Wilder|front|tank|40;Ira|Wilder|back|carry|40;Arden|Wilder|back|control|45;Kaz|Wilder|front|carry|62;Ulmus|Wilder|front|tank|61;Gorvo|Wilder|front|tank|69;Pippa|Wilder|back|control|78;Solise|Wilder|back|support|78;Nevanthi|Wilder|back|support|88;Trishea|Wilder|back|carry|87;Tamrus|Wilder|front|control|83;Isabella|Graveborn|back|carry|66;Baden|Graveborn|front|carry|68;Izold|Graveborn|front|tank|72;Kelthur|Graveborn|back|carry|60;Desira|Graveborn|back|support|82;Treznor|Graveborn|front|tank|71;Kalene|Graveborn|back|carry|70;Edwin|Graveborn|front|tank|76;Lady Simona|Graveborn|back|control|83;Athalia|Celestial|front|carry|80;Flora|Celestial|back|carry|73;Elijah & Lailah|Celestial|back|support|86;Daemia|Celestial|back|support|96;Veithael|Celestial|front|carry|85;Ezizh|Hypogean|front|control|80;Mehira|Hypogean|back|control|83;Zolrath|Hypogean|back|carry|79;Khazard|Hypogean|back|control|78;Lavatune|Hypogean|back|support|96;Rem|Dimensional|front|carry|94;Emilia|Dimensional|back|control|92;Merlin|Dimensional|back|support|89;Arthur|Dimensional|front|tank|79;Mulan|Dimensional|front|control|86;Shuna|Dimensional|back|support|90;Awakened Brutus|Mauler|front|tank|92;Awakened Baden|Graveborn|front|carry|92;Awakened Safiya|Mauler|back|support|95;Awakened Eironn|Wilder|front|control|95;Awakened Thane|Lightbearer|front|carry|84;Awakened Talene|Celestial|back|support|82;Alvida|Lightbearer|back|support|84;Adrian & Elyse|Lightbearer|back|support|72;Awakened Lucius|Lightbearer|front|tank|72;Awakened Estrilda|Lightbearer|back|carry|72;Awakened Fawkes|Lightbearer|back|carry|72;Awakened Eluard|Lightbearer|back|support|72;Awakened Gwyneth|Lightbearer|back|carry|72;Cassius|Lightbearer|back|carry|72;Ginneas|Lightbearer|back|carry|72;Gwyneth|Lightbearer|back|carry|72;Hendrik|Lightbearer|back|carry|72;Morvus|Lightbearer|back|carry|72;Oscar|Lightbearer|back|carry|72;Rigby|Lightbearer|back|carry|72;Thane|Lightbearer|back|carry|72;Walker|Lightbearer|back|carry|72;Raoul|Lightbearer|back|carry|72;Valeri|Lightbearer|back|carry|72;Anoki|Mauler|back|carry|72;Bronn|Mauler|back|carry|72;Gorren|Mauler|back|carry|72;Granit|Mauler|back|carry|72;Salaki|Mauler|back|carry|72;Satrana|Mauler|back|carry|72;Thali|Mauler|back|carry|72;Thesku|Mauler|back|carry|72;Titus|Mauler|back|carry|72;Vika|Mauler|back|carry|72;Villanelle|Mauler|back|carry|72;Awakened Antandra|Mauler|back|carry|72;Awakened Skriath|Mauler|back|carry|72;Golus|Mauler|back|carry|72;Ankhira|Mauler|back|carry|72;Saveas|Mauler|back|carry|72;Alaro|Mauler|back|carry|72;Atheus|Wilder|front|tank|84;Misha|Wilder|back|carry|72;Gorok|Wilder|front|tank|84;Oku|Wilder|back|carry|72;Respen|Wilder|back|carry|72;Seirus|Wilder|back|carry|72;Tarnos|Wilder|back|carry|72;Awakened Pippa|Wilder|back|support|72;Icariel|Wilder|back|carry|72;Oren|Wilder|back|carry|72;Fane|Graveborn|back|carry|72;Theowyn|Graveborn|back|carry|72;Torne|Graveborn|back|carry|72;Vedan|Graveborn|back|carry|72;Niru|Graveborn|back|carry|72;Silvina|Graveborn|back|carry|72;Awakened Thoran|Graveborn|front|tank|84;Awakened Theowyn|Graveborn|back|carry|72;Greisman|Graveborn|back|carry|72;Misfortis|Graveborn|back|carry|72;Knox|Graveborn|back|carry|72;Audrae|Celestial|back|carry|72;Aurelia|Celestial|back|support|72;Haelus|Celestial|back|support|72;Haelia|Celestial|back|carry|72;Gavus|Celestial|back|support|72;Zaphrael|Celestial|back|carry|72;Orthros|Celestial|back|carry|72;Morael|Celestial|back|carry|72;Envydiel|Celestial|back|carry|72;Athena|Celestial|back|carry|72;Tavriel|Celestial|back|carry|72;Elthara|Celestial|back|carry|72;Lucilla|Hypogean|back|support|84;Maetria|Hypogean|back|carry|72;Olgath|Hypogean|back|carry|72;Framton|Hypogean|back|carry|72;Mezoth|Hypogean|back|carry|72;Leofric|Hypogean|back|carry|72;Zikis|Hypogean|back|carry|72;Vyloris|Hypogean|back|carry|72;Kalthin|Hypogean|back|carry|72;Eugene|Hypogean|back|carry|72;Ezio|Dimensional|back|carry|72;Geralt|Dimensional|back|carry|72;Yennefer|Dimensional|back|carry|72;JOKER|Dimensional|back|carry|72;QUEEN|Dimensional|back|carry|72;Prince of Persia|Dimensional|back|carry|72;Robin Hood|Dimensional|back|carry|72;Leonardo da Vinci|Dimensional|back|carry|72;Nakoruru|Dimensional|back|carry|72;Ukyo|Dimensional|back|carry|72;Rimuru|Dimensional|back|carry|72;Shalltear|Dimensional|back|carry|72;Saitama|Dimensional|front|carry|72;Sung Jinwoo|Dimensional|back|carry|72;Cha Hae-in|Dimensional|back|carry|72;Ais Wallenstein|Dimensional|back|carry|72;Hestia|Dimensional|back|support|72;Medusa|Dimensional|back|carry|72;Dracula|Dimensional|back|carry|72;Judy & Punch|Dimensional|back|carry|72;Kafka Hibino|Dimensional|back|carry|72;Kaiju No. 8|Dimensional|back|carry|72;Trix|Dimensional|back|carry|72;Terrible Tornado|Dimensional|back|carry|72;Hildwin|Draconis|front|tank|84;Nyla|Draconis|back|carry|72;Gwyneth - Winged Vanquisher|Draconis|back|carry|72;Melion|Draconis|back|carry|72;Kregor|Draconis|back|carry|72;Skylan|Draconis|back|carry|72;Leviathan|Draconis|front|tank|72;Lan|Draconis|back|carry|72;Odysseus|Draconis|back|carry|72;Velufira|Draconis|back|carry|72;Hybris|Draconis|back|support|72;Kyno|Draconis|back|carry|72";const heroes=RAW.split(';').map(x=>{const [name,faction,pos,role,score]=x.split('|');return{name,faction,pos,role,score:+score}});const byName=new Map(heroes.map(h=>[h.name,h]));const $=id=>document.getElementById(id);const asc=['Elite','Elite+','Legendary','Legendary+','Mythic','Mythic+','Ascended','Ascended 1★','Ascended 2★','Ascended 3★','Ascended 4★','Ascended 5★'];let owned={};try{const saved=JSON.parse(localStorage.getItem('afk-mobile-v2')||'{}');if(saved&&typeof saved==='object')for(const [name,v] of Object.entries(saved)){if(byName.has(name)&&v&&typeof v==='object')owned[name]={asc:asc.includes(v.asc)?v.asc:'Elite',level:Math.max(1,Math.min(999,Number(v.level)||1))}}}catch(e){}let tab='all';function persist(){try{localStorage.setItem('afk-mobile-v2',JSON.stringify(owned))}catch(e){}}function portrait(name){const img=document.createElement('img');img.className='portrait';img.alt=name;img.loading='lazy';const slug=name.toLowerCase().replace(/^awakened /,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');img.src='https://www.afk.global/images/characters/afk-arena/portrait/'+slug+'.webp';img.onerror=()=>{const span=document.createElement('span');span.className='portrait avatar';span.textContent=name.split(' ').map(s=>s[0]).slice(0,2).join('');img.replaceWith(span)};return img}function updateCount(){const n=Object.keys(owned).length;$('count').textContent=n+' selected';$('countTop').textContent='('+n+')'}function toggle(name){if(owned[name])delete owned[name];else owned[name]={asc:'Elite',level:1};persist();render()}function renderGallery(){const g=$('gallery');g.replaceChildren();const q=$('search').value.toLowerCase().trim(),f=$('faction').value;const list=heroes.filter(h=>(!q||h.name.toLowerCase().includes(q))&&(!f||h.faction===f)&&(tab==='all'||(tab==='owned'?!!owned[h.name]:!owned[h.name])));for(const h of list){const b=document.createElement('button');b.type='button';b.className='hero'+(owned[h.name]?' selected':'');b.setAttribute('aria-pressed',String(!!owned[h.name]));b.append(portrait(h.name));const label=document.createElement('span');label.className='name';label.textContent=h.name;b.append(label);if(owned[h.name]){const check=document.createElement('span');check.className='check';check.textContent='✓';b.append(check)}b.addEventListener('click',()=>toggle(h.name));g.append(b)}if(!list.length){const x=document.createElement('p');x.className='empty';x.textContent='No matching heroes.';g.append(x)}}function renderRoster(){const r=$('roster');r.replaceChildren();for(const name of Object.keys(owned)){const h=byName.get(name),v=owned[name];const card=document.createElement('div');card.className='owned';card.append(portrait(name));const center=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const meta=document.createElement('span');meta.className='sub';meta.textContent=h.faction+' · '+h.role;center.append(title,meta);const settings=document.createElement('div');settings.className='settings';const a=document.createElement('label');a.textContent='Ascension';const sel=document.createElement('select');for(const tier of asc){const opt=document.createElement('option');opt.textContent=tier;sel.append(opt)}sel.value=v.asc;sel.addEventListener('change',()=>{v.asc=sel.value;persist()});a.append(sel);const l=document.createElement('label');l.textContent='Level';const input=document.createElement('input');input.type='number';input.min='1';input.max='999';input.value=v.level;input.addEventListener('change',()=>{v.level=Math.max(1,Math.min(999,Math.round(Number(input.value)||1)));input.value=v.level;persist()});l.append(input);settings.append(a,l);center.append(settings);card.append(center);const del=document.createElement('button');del.type='button';del.className='remove';del.textContent='×';del.setAttribute('aria-label','Remove '+name);del.addEventListener('click',()=>toggle(name));card.append(del);r.append(card)}if(!Object.keys(owned).length){const x=document.createElement('p');x.className='empty';x.textContent='No heroes selected yet. Tap portraits above to add them.';r.append(x)}}function render(){updateCount();renderGallery();renderRoster();renderWishlist()}for(const f of [...new Set(heroes.map(h=>h.faction))]){const o=document.createElement('option');o.textContent=f;$('faction').append(o)}$('search').addEventListener('input',renderGallery);$('faction').addEventListener('change',renderGallery);$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;tab=b.dataset.tab;for(const x of $('tabs').querySelectorAll('button'))x.classList.toggle('active',x===b);renderGallery()});$('sample').addEventListener('click',()=>{for(const n of ['Brutus','Eironn','Eorin','Rowan','Shemira','Thoran'])owned[n]??={asc:'Elite',level:1};persist();render()});$('clear').addEventListener('click',()=>{if(!confirm('Remove all selected heroes?'))return;owned={};persist();render();$('formation').replaceChildren();$('message').textContent='Roster cleared.'});function choose(arr,k){const out=[];function rec(i,chosen){if(chosen.length===k){out.push(chosen);return}for(let j=i;j<=arr.length-(k-chosen.length);j++)rec(j+1,[...chosen,arr[j]])}rec(0,[]);return out}const synergyPairs=[['Rowan','Scarlet',15,'Rowan helps Scarlet reach her ultimate faster'],['Palmer','Scarlet',16,'Palmer boosts Scarlet’s damage'],['Jerome','Scarlet',12,'Jerome amplifies the main carry'],['Ivan','Daimon',24,'Ivan shields and accelerates Daimon'],['Ivan','Randle',19,'Ivan protects the primary damage dealer'],['Brutus','Scarlet',9,'Brutus stalls while Scarlet ramps up'],['Brutus','Eorin',9,'Brutus buys time for Eorin'],['Rowan','Palmer',7,'Double support provides sustain and offensive buffs'],['Eironn','Skriath',20,'Eironn and Skriath group enemies'],['Eironn','Raku',13,'Crowd control enables Raku'],['Lyca','Eorin',13,'Lyca accelerates Eorin’s opening'],['Albedo','Ainz Ooal Gown',20,'Albedo strengthens the Dimensional carry'],['Alna','Grezhul',19,'Alna helps protect Grezhul'],['Liberta','Lucilla',22,'Liberta and Lucilla have strong complementary kits'],['Awakened Shemira','Ivan',15,'Ivan strengthens a durable Graveborn core'],['Rosaline','Scarlet',10,'Rosaline supports Scarlet’s damage cycle']];
-function synergyInfo(t){const names=new Set(t.map(h=>h.name)),reasons=[];let bonus=0;for(const [a,b,points,reason] of synergyPairs)if(names.has(a)&&names.has(b)){bonus+=points;reasons.push(reason)}const carry=t.filter(h=>h.role==='carry').length,support=t.filter(h=>h.role==='support').length,tank=t.filter(h=>h.role==='tank').length;if(carry>=1&&support>=1&&tank>=1){bonus+=10;reasons.push('Balanced damage, protection and support')}if(support>=2&&carry>=1){bonus+=6;reasons.push('Two supports help sustain your damage dealer')}if(carry===0)bonus-=30;if(support===0)bonus-=18;if(tank===0)bonus-=12;if(carry>2)bonus-=10*(carry-2);return {bonus,reasons}}
-function teamScore(t,ignore){let s=t.reduce((sum,h)=>sum+h.score+(ignore?0:asc.indexOf(owned[h.name].asc)*1.5+Math.min(400,owned[h.name].level)*.055),0);const counts={};t.forEach(h=>counts[h.faction]=(counts[h.faction]||0)+1);const n=Math.max(...Object.values(counts));if(n>=3)s+=n===5?15:n===4?11:7;return s+synergyInfo(t).bonus}
-function showPage(id){for(const b of document.querySelectorAll('.mainNav button')){const active=b.dataset.page===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')}for(const p of document.querySelectorAll('.page'))p.classList.toggle('activePage',p.id===id);window.scrollTo({top:0,behavior:'instant'})}document.querySelectorAll('.mainNav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-$('build').addEventListener('click',()=>{const list=Object.keys(owned).map(n=>byName.get(n));const front=list.filter(h=>h.pos==='front').sort((a,b)=>b.score-a.score).slice(0,22),back=list.filter(h=>h.pos==='back').sort((a,b)=>b.score-a.score).slice(0,26);if(list.length<5||front.length<2||back.length<3){$('message').textContent='Add at least 2 frontline and 3 backline heroes to generate a team.';showPage('resultPanel');return}let best=null,bestValue=-Infinity;for(const a of choose(front,2))for(const b of choose(back,3)){const t=[...a,...b],v=teamScore(t,$('ignore').checked);if(v>bestValue){best=t;bestValue=v}}const box=$('formation');box.replaceChildren();best.forEach((h,i)=>{const d=document.createElement('div');d.className='slot';d.append(portrait(h.name));const info=document.createElement('div');const title=document.createElement('b');title.textContent=(i<2?'Front '+(i+1):'Back '+(i-1))+' · '+h.name;const meta=document.createElement('small');meta.textContent=h.faction+' · '+h.role;info.append(title,meta);d.append(info);box.append(d)});$('message').textContent='Suggested Campaign team ('+($('ignore').checked?'ignoring investment':'including investment')+').';const info=synergyInfo(best);const why=$('teamWhy');why.hidden=false;why.replaceChildren();const head=document.createElement('b');head.textContent='Why this team';why.append(head);const ul=document.createElement('ul');(info.reasons.length?info.reasons:['Strong available heroes with compatible frontline and backline roles']).forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.append(li)});why.append(ul);showPage('resultPanel')});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
 
-$('exportRoster').addEventListener('click',()=>{const payload={format:'afk-team-builder-roster',version:1,exportedAt:new Date().toISOString(),heroes:Object.entries(owned).map(([name,v])=>({name,ascension:v.asc,level:v.level}))};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='afk-roster-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('backupStatus').textContent='Backup downloaded. Keep this JSON file somewhere safe.'});
-$('importRoster').addEventListener('click',()=>{$('importFile').value='';$('importFile').click()});
-$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>1024*1024){$('backupStatus').textContent='File is too large. Choose a roster JSON under 1 MB.';return}try{const parsed=JSON.parse(await file.text());if(parsed?.format!=='afk-team-builder-roster'||parsed.version!==1||!Array.isArray(parsed.heroes))throw Error('This is not a supported AFK roster backup.');if(parsed.heroes.length>500)throw Error('Too many entries in backup.');const incoming={};let skipped=0;for(const item of parsed.heroes){if(!item||typeof item.name!=='string'||!byName.has(item.name)||!asc.includes(item.ascension)||!Number.isInteger(item.level)||item.level<1||item.level>999){skipped++;continue}incoming[item.name]={asc:item.ascension,level:item.level}}const count=Object.keys(incoming).length;if(!count)throw Error('No valid heroes found in this backup.');const overwrites=Object.keys(incoming).filter(name=>owned[name]).length;if(overwrites&&!confirm('Import '+count+' heroes? This will update '+overwrites+' existing heroes with the backup levels and ascensions.'))return;owned={...owned,...incoming};persist();render();$('backupStatus').textContent='Imported '+count+' heroes'+(skipped?' ('+skipped+' unsupported or invalid entries skipped)':'')+'. Existing heroes not in the backup were kept.'}catch(err){$('backupStatus').textContent='Import failed: '+err.message}});
+<title>AFK Arena Team Builder</title>
 
-const wishlist={Lightbearer:['Jerome','Palmer','Rowan','Scarlet','Raine'],Mauler:['Naroko','Anasta','Brutus','Kren','Skriath'],Wilder:['Tamrus','Trishea','Nevanthi','Mishka','Lyca'],Graveborn:['Randle','Ivan','Daimon','Silas','Grezhul']};
-function renderWishlist(){const grid=$('wishlistGrid');grid.replaceChildren();for(const [faction,names] of Object.entries(wishlist)){const group=document.createElement('div');group.className='wishFaction';const heading=document.createElement('h3');heading.textContent=faction;group.append(heading);names.forEach((name,i)=>{const row=document.createElement('div');row.className='wishHero';row.append(portrait(name));const detail=document.createElement('div');const title=document.createElement('strong');title.textContent=(i+1)+'. '+name;const note=document.createElement('small');note.textContent=owned[name]?'Owned · consider more copies':'Not in your roster';detail.append(title,note);row.append(detail);const btn=document.createElement('button');btn.type='button';btn.textContent=owned[name]?'Owned':'+ Add';btn.disabled=!!owned[name];btn.setAttribute('aria-label','Add '+name+' to roster');btn.addEventListener('click',()=>{owned[name]={asc:'Elite',level:1};persist();render()});row.append(btn);group.append(row)});grid.append(group)}}
-renderWishlist();render();</script></body></html>
+<style>
+:root {
+  --bg: #101827;
+  --panel: #1d2b40;
+  --card: #253751;
+  --border: #435876;
+  --text: #f3f6ff;
+  --muted: #b9c6dc;
+  --gold: #d2a44d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, Arial, sans-serif;
+  font-size: 14px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffd77d;
+  outline-offset: 2px;
+}
+
+header {
+  padding: 15px 14px 10px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 32px);
+  color: #f2cf84;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  padding: 8px;
+  background: #17243a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav button {
+  border: 0;
+  border-radius: 10px;
+  background: #293c58;
+  color: white;
+  padding: 12px 4px;
+  min-height: 46px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+nav button.active {
+  background: var(--gold);
+  color: #182034;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 12px 12px 105px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #354965;
+  border-radius: 15px;
+  padding: 14px;
+}
+
+input, select {
+  background: #101d30;
+  color: white;
+  border: 1px solid #5b6d87;
+  border-radius: 9px;
+  padding: 10px;
+  min-height: 43px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 145px;
+  gap: 8px;
+}
+
+.toolbar input,
+.toolbar select {
+  width: 100%;
+  min-width: 0;
+}
+
+/* FACTION FILTERS */
+
+.factions {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: thin;
+}
+
+.faction-btn {
+  flex-shrink: 0;
+  background: #263952;
+  border: 1px solid #536780;
+  color: white;
+  border-radius: 11px;
+  padding: 9px 12px;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.faction-btn.active {
+  border-color: #f4cf81;
+  background: #59462d;
+}
+
+.faction-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.faction-Lightbearer { color: #f4c95c; }
+.faction-Mauler { color: #e58c46; }
+.faction-Wilder { color: #71d995; }
+.faction-Graveborn { color: #a6dc7b; }
+.faction-Celestial { color: #ffe1a1; }
+.faction-Hypogean { color: #c790f5; }
+.faction-Dimensional { color: #86d7ed; }
+.faction-Draconis { color: #e4a4a4; }
+
+/* HERO GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 9px;
+  max-height: calc(100dvh - 330px);
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.hero {
+  background: var(--card);
+  border: 3px solid #526783;
+  border-radius: 12px;
+  padding: 8px 5px;
+  color: white;
+  min-height: 135px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.hero.selected {
+  background: #20463f;
+}
+
+.hero-name {
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.portrait {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #101827;
+  border: 2px solid #a98b54;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7d997;
+  font-weight: bold;
+}
+
+.checkmark {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  color: #8dffd0;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+/* ASCENSION COLOURS */
+
+.asc-common {
+  border-color: #4caf50 !important;
+}
+
+.asc-rare {
+  border-color: #2196f3 !important;
+}
+
+.asc-rare-plus {
+  border-color: #4fc3f7 !important;
+}
+
+.asc-elite {
+  border-color: #9c27b0 !important;
+}
+
+.asc-elite-plus {
+  border-color: #d06aff !important;
+}
+
+.asc-legendary {
+  border-color: #ffd700 !important;
+}
+
+.asc-legendary-plus {
+  border-color: #ff9800 !important;
+}
+
+.asc-mythic {
+  border-color: #e53935 !important;
+}
+
+.asc-mythic-plus {
+  border-color: #ff5252 !important;
+}
+
+.asc-ascended {
+  border-color: #e0e0e0 !important;
+}
+
+.asc-star {
+  border-color: #ffd700 !important;
+  box-shadow: 0 0 10px #ffd70060;
+}
+
+/* ROSTER */
+
+.roster {
+  display: grid;
+  gap: 10px;
+  max-height: calc(100dvh - 290px);
+  overflow-y: auto;
+}
+
+.owned {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 40px;
+  gap: 9px;
+  align-items: center;
+  background: #152238;
+  border: 3px solid #526783;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.owned .portrait {
+  width: 46px;
+  height: 46px;
+}
+
+.owned strong {
+  display: block;
+ 
